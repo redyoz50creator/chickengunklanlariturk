@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicken Gun Klanları Türk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#eee;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:#191a20;border-bottom:2px solid #d6a52d}
+header h1{color:#f2bd42;margin:0;font-size:30px}
+header p{color:#aaa;letter-spacing:3px}
+nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;background:#191a20;padding:15px}
+nav button{background:none;color:white;border:0;padding:10px;cursor:pointer;font-weight:bold}
+nav button:hover{color:#f2bd42}
+main{max-width:950px;margin:25px auto;padding:15px}
+h2{color:#f2bd42}
+.card{background:#202127;padding:18px;border:1px solid #35363d;border-radius:12px;margin:12px 0}
+.clan{display:flex;align-items:center;gap:15px;cursor:pointer}
+.rank{font-size:23px;color:#f2bd42;font-weight:bold;width:35px}
+.clan-name{font-size:18px;font-weight:bold}
+.muted{color:#999;font-size:13px}
+button.action{background:#dcae36;color:#171717;border:0;padding:11px 17px;border-radius:7px;font-weight:bold;cursor:pointer}
+input,textarea{width:100%;padding:12px;margin:7px 0;background:#292a30;color:white;border:1px solid #555;border-radius:7px}
+textarea{min-height:90px}
+.hidden{display:none}
+.back{margin-bottom:15px}
+.timeline{border-left:2px solid #d6a52d;margin:20px 0 20px 8px;padding-left:20px}
+.event{position:relative;margin-bottom:25px}
+.event:before{content:"";position:absolute;left:-27px;top:4px;width:10px;height:10px;background:#e8b638;border-radius:50%}
+.event h3{color:#f2bd42;margin:0 0 7px}
+footer{text-align:center;color:#888;padding:30px}
+a{color:#eabd48}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🐔 CHICKEN GUN</h1>
+<p>KLANLARI TÜRK</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">🏠 Ana Sayfa</button>
+<button onclick="showPage('ranking')">🏆 Sıralama</button>
+<button onclick="showPage('servers')">🌐 Sunucular</button>
+<button onclick="showPage('comments')">💬 Yorumlar</button>
+<button onclick="showPage('wars')">⚔️ Savaşlar</button>
+</nav>
+
+<main>
+
+<section id="home">
+<h2>Chicken Gun Klan Merkezi</h2>
+<div class="card">
+<h3>🇹🇷 Türk Klanları</h3>
+<p>Chicken Gun Türk klanlarının merkezi.</p>
+<p class="muted">Klanları incele, tarihçelerini öğren ve yorum yap.</p>
+<button class="action" onclick="showPage('ranking')">Klan sıralamasına git</button>
+</div>
+
+<h2>⭐ Öne Çıkan Klanlar</h2>
+<div id="featured"></div>
+</section>
+
+<section id="ranking" class="hidden">
+<h2>🏆 Klan Sıralaması</h2>
+<p class="muted">Bir klana tıklayarak tarihçesini inceleyebilirsin.</p>
+<div id="clanList"></div>
+</section>
+
+<section id="details" class="hidden">
+<button class="action back" onclick="showPage('ranking')">← Sıralamaya dön</button>
+<div id="clanDetails"></div>
+</section>
+
+<section id="servers" class="hidden">
+<h2>🌐 Türk Sunucuları</h2>
+<div class="card">
+<h3>Chicken Gun Türk Sunucuları</h3>
+<p>Burada Türkçe aramada çıkan gerçek sunucuları listeleyeceğiz.</p>
+<p class="muted">Canlı sunucu verileri henüz bağlanmadı.</p>
+</div>
+</section>
+
+<section id="comments" class="hidden">
+<h2>💬 Yorumlar</h2>
+<div class="card">
+<input id="nickname" placeholder="Kullanıcı adın">
+<textarea id="comment" placeholder="Yorumunu yaz..."></textarea>
+<button class="action" onclick="addComment()">Yorum gönder</button>
+<div id="commentsList"></div>
+</div>
+</section>
+<section id="wars" class="hidden">
+<h2>⚔️ Devam Eden Savaşlar</h2>
+<div class="card">HM - KTT</div>
+<div class="card">SSCB - LPA</div>
+<div class="card">SS - KTT</div>
+<div class="card">CRZ - KTT</div>
+<div class="card">PECNİKS - AGHAS</div>
+</section>
+</main>
+
+<footer>
+Chicken Gun Klanları Türk © 2026
+</footer>
+
+<script>
+
+// KLAn BİLGİLERİ
+// Tarihleri daha sonra buradan değiştirebilirsin.
+
+const clans = [
+{name:"HM",date:"Bilinmiyor",end:"Bilinmiyor",history:"Klan tarihçesi yakında eklenecek."},
+{name:"CRZ",date:"Bilinmiyor",end:"Bilinmiyor",history:"Klan tarihçesi yakında eklenecek."},
+{name:"SS",date:"Bilinmiyor",end:"Bilinmiyor",history:"Klan tarihçesi yakında eklenecek."},
+{name:"XHAN",date:"Bilinmiyor",end:"Bilinmiyor",history:"Klan tarihçesi yakında eklenecek."},
+{
+name:"SSCB",
+date:"2016",
+end:"Aktif",
+history:"SSCB, 2016 yılında Counter-Strike 1.6'da Kızıl Repo ve Seri tarafından sunucu olarak kurulmuştur.",
+events:[
+["2016","Kuruluş","SSCB, Kızıl Repo ve Seri tarafından Counter-Strike 1.6'da kurulmuştur."],
+["2017","SSRA Savaşı","16 kişilik SSCB'ye SSRA savaş açmıştır. Ana sunucuya üç saldırı düzenlenmiş, ilk iki karşılaşmayı SSRA kazanmıştır. Üçüncü karşılaşmada Kızıl, T Spawn bölgesinde bulduğu Ric Oil kostümlü Sigi ile son SSRA oyuncusunu yenerek sunucuyu kurtarmış ve ün kazanmıştır."],
+["2018","Büyüme","SSCB 150 üyeyi aşmış ve SSRA'yı mağlup etmiştir."],
+["2018–2020","Sakin dönem","Bu dönem SSCB için sakin geçmiştir."],
+["23 Mayıs 2020","Darbe ve MOSİN'in kuruluşu","Rosrik adlı general ve beraberindeki 54 kişi, 348 kişilik SSCB'nin yönetimini ele geçirmiştir. Kızıl, diğer iki kurucu ve onlara katılan 38 kişi MOSİN'i kurmuştur. MOSİN, günümüzde SSCB Özel Kuvvetleri olarak da bilinmektedir."],
+["2 Şubat 2021","Yönetimin geri alınması","SSCB'nin ana sunucusuna düzenlenen baskının ardından grup yönetimi geri alınmıştır. Rosrik ve darbeci liderler Longbomb Side Barrel önünde banlanmıştır."],
+["2022","Chicken Gun'a geçiş","SSCB, Chicken Gun'a gelmiştir. İlk etapta yalnızca Kızıl bilgi toplamak amacıyla katılmıştır."],
+["2025","Yeni üyeler","Gruba beş yeni oyuncu katılmıştır. Vasquez-Leyla olayının ardından grubun itibarı düşmüştür. Bu beş oyuncu 250 Robux karşılığında Roblox'a iki yıllığına sürgün edilmiştir."],
+["Mart 2026","HM ittifakı","SSCB, HM ile anlaşarak müttefik olmuştur. KTT ve WTT'nin Nexus saldırısından kısa süre sonra HF'ye katılmış ve KTT'ye savaş açmıştır."],
+["2026","WTT savaşı","Nakhimov saldırısından sonra WTT'ye savaş açmıştır."],
+["2026 Yazı","HM-KTT savaşı","SSCB, HM-KTT savaşında LPA karşısında önemli rol oynamıştır. LPA ile çatışmaların CS 1.6'da hâlâ sürdüğü belirtilmektedir."]
+],
+games:[
+["CS 1.6","2016"],
+["CS: Source","2018"],
+["CS:GO","2018"],
+["CS2","2024"]
+]
+},
+{name:"AGHAS",date:"Bilinmiyor",end:"Bilinmiyor",history:"Klan tarihçesi yakında eklenecek."},
+{name:"KTT",date:"Bilinmiyor",end:"Bilinmiyor",history:"Klan tarihçesi yakında eklenecek."},
+{name:"LPA",date:"Bilinmiyor",end:"Bilinmiyor",history:"Klan tarihçesi yakında eklenecek."},
+{name:"AVY",date:"Bilinmiyor",end:"Bilinmiyor",history:"Klan tarihçesi yakında eklenecek."},
+{name:"PECNİKS",date:"Bilinmiyor",end:"Bilinmiyor",history:"Klan tarihçesi yakında eklenecek."},
+{name:"SBK",date:"Bilinmiyor",end:"Bilinmiyor",history:"Klan tarihçesi yakında eklenecek."}
+];
+
+function showPage(page){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(page).classList.remove("hidden");
+window.scrollTo(0,0);
+}
+
+function openClan(index){
+const c=clans[index];
+let html=`
+<h2>⚔️ ${c.name}</h2>
+<div class="card">
+<p><b>Kuruluş tarihi:</b> ${c.date}</p>
+<p><b>Dağılma tarihi:</b> ${c.end}</p>
+<p><b>Durum:</b> ${c.end==="Aktif"?"Aktif":"Bilgi bekleniyor"}</p>
+</div>
+<h2>📖 Klan Tarihçesi</h2>
+<div class="card">${c.history}</div>
+`;
+
+if(c.events){
+html+=`<h2>📅 Kronolojik Tarihçe</h2><div class="timeline">`;
+c.events.forEach(e=>{
+html+=`<div class="event"><h3>${e[0]} – ${e[1]}</h3><p>${e[2]}</p></div>`;
+});
+html+=`</div>`;
+}
+
+if(c.games){
+html+=`<h2>🎮 Counter-Strike Geçmişi</h2><div class="card">`;
+c.games.forEach(g=>{
+html+=`<p><b>${g[0]}:</b> ${g[1]}</p>`;
+});
+html+=`</div>`;
+}
+
+html+=`<h2>💬 ${c.name} Yorumları</h2>
+<div class="card">
+<input id="detailName" placeholder="Kullanıcı adın">
+<textarea id="detailComment" placeholder="${c.name} hakkında yorum yaz"></textarea>
+<button class="action" onclick="addClanComment('${c.name}')">Yorum gönder</button>
+<div id="clanComments"></div>
+</div>`;
+
+document.getElementById("clanDetails").innerHTML=html;
+showPage("details");
+loadClanComments(c.name);
+}
+
+function renderClans(){
+let html="";
+clans.forEach((c,i)=>{
+html+=`
+<div class="card clan" onclick="openClan(${i})">
+<div class="rank">${i+1}.</div>
+<div>
+<div class="clan-name">${c.name}</div>
+<div class="muted">Detayları görmek için tıkla</div>
+</div>
+</div>`;
+});
+document.getElementById("clanList").innerHTML=html;
+document.getElementById("featured").innerHTML=clans.slice(0,3).map((c,i)=>`
+<div class="card clan" onclick="openClan(${i})">
+<div class="rank">${i+1}.</div><div class="clan-name">${c.name}</div>
+</div>`).join("");
+}
+
+function addComment(){
+let name=document.getElementById("nickname").value.trim();
+let msg=document.getElementById("comment").value.trim();
+if(!name||!msg){alert("İsim ve yorum gerekli!");return}
+let arr=JSON.parse(localStorage.getItem("siteComments")||"[]");
+arr.unshift({name,msg});
+localStorage.setItem("siteComments",JSON.stringify(arr));
+document.getElementById("comment").value="";
+loadComments();
+}
+
+function loadComments(){
+let arr=JSON.parse(localStorage.getItem("siteComments")||"[]");
+document.getElementById("commentsList").innerHTML=arr.map(c=>`
+<div class="card"><b></b><p></p></div>`).join("");
+document.querySelectorAll("#commentsList .card").forEach((el,i)=>{
+let c=arr[i];
+el.children[0].textContent=c.name;
+el.children[1].textContent=c.msg;
+});
+}
+
+function addClanComment(clan){
+let name=document.getElementById("detailName").value.trim();
+let msg=document.getElementById("detailComment").value.trim();
+if(!name||!msg){alert("İsim ve yorum gerekli!");return}
+let key="comments_"+clan;
+let arr=JSON.parse(localStorage.getItem(key)||"[]");
+arr.unshift({name,msg});
+localStorage.setItem(key,JSON.stringify(arr));
+document.getElementById("detailComment").value="";
+loadClanComments(clan);
+}
+
+function loadClanComments(clan){
+let arr=JSON.parse(localStorage.getItem("comments_"+clan)||"[]");
+let area=document.getElementById("clanComments");
+if(!area)return;
+area.innerHTML=arr.map(c=>`<div class="card"><b></b><p></p></div>`).join("");
+area.querySelectorAll(".card").forEach((el,i)=>{
+el.children[0].textContent=arr[i].name;
+el.children[1].textContent=arr[i].msg;
+});
+}
+
+renderClans();
+loadComments();
+
+</script>
+</body>
+</html>
